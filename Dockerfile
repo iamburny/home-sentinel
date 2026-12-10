@@ -1,9 +1,9 @@
-FROM node:26-alpine AS dependencies
+FROM node:26.15.0-alpine AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm install --omit=dev
 
-FROM node:26-alpine
+FROM node:26.15.0-alpine
 WORKDIR /app
 RUN apk add --no-cache curl bash iproute2 ca-certificates && \
     curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
